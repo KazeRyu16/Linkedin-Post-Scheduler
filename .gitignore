@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Database
+*.sqlite3
+*.db
+
+# Secrets
+.env
+.env.*
+!.env.example
