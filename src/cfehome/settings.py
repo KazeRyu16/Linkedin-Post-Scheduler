@@ -38,6 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    'posts',
+
     #third party
     'allauth',
     'allauth.account',
@@ -142,6 +144,8 @@ AUTHENTICATION_BACKENDS = [
     'allauth.account.auth_backends.AuthenticationBackend',
 ]
 
+SOCIALACCOUNT_STORE_TOKENS = True
+
 # SOCIALACCOUNT_PROVIDERS = {
 #     "openid_connect": {
 #         "APPS": [
@@ -151,9 +155,18 @@ AUTHENTICATION_BACKENDS = [
 #                 "client_id": "<insert-id>",
 #                 "secret": "<insert-secret>",
 #                 "settings": {
-#                 "server_url": "https://www.linkedin.com/oauth",
+#                       "scope": ["openid", "profile", "w_member_social", "email"],
+#                       "server_url": "https://www.linkedin.com/oauth",
 #                 },
 #             }
 #         ]
 #     }
 # }
+
+
+
+# https://www.linkedin.com/oauth/v2/authorization
+# client_id=772m1pojj837rd
+# redirect_uri=http://127.0.0.1:8000/accounts/oidc/linkedin/login/callback/
+# scope=openid+profile+email&response_type=code
+# state=5KmYM5r1d0EKwVvT
