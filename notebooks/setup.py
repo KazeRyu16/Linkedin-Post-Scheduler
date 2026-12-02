@@ -8,7 +8,7 @@ DJANGO_PROJECT_ROOT = REPO_DIR / "src" # goes to the root of the project (src)
 DJANGO_SETTINGS_MODULES = "cfehome.settings" # allows jupyter to interact with the django settings.py
 
 def init(verbose=False): # verbose is always false
-    os.chdir(DJANGO_PROJECT_ROOT) # chnager working directory to the root 
+    os.chdir(DJANGO_PROJECT_ROOT) # change working directory to the root 
     sys.path.insert(0,str(DJANGO_PROJECT_ROOT)) # sys takes the root directory to add in the the dictionary list at the first so it can be accessed
     if verbose: # if verbose is true print the statement below
         print(f"Changed working directory to: {DJANGO_PROJECT_ROOT}")

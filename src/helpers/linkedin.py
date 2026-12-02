@@ -2,7 +2,7 @@ from django.contrib.auth import get_user_model
 import requests
 
 
-def get_linkedin_userid(user):
+def get_linkedin_userdetails(user):
         linkedin_user_auth = user.socialaccount_set.filter(provider="linkedin").first()
         if linkedin_user_auth is None:
             raise Exception("Linkedin is incorrect")
@@ -22,7 +22,7 @@ def post_to_linkedin(user, text):
     User = get_user_model()
     if not isinstance(user,User):
         raise Exception("Must be a user")
-    linkedin_social = get_linkedin_userid(user)
+    linkedin_social = get_linkedin_userdetails(user)
     linkedin_user_id = linkedin_social.uid
     if not linkedin_user_id:
          raise Exception("Invalid user id")
