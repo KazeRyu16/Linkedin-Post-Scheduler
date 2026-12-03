@@ -19,7 +19,7 @@ class post(models.Model):
             self.varify_can_share_onlinkedin()
 
     def save(self,*args,**kwargs):
-        if self.shared_at_linkedin:
+        if self.share_on_linkedin:
             self = self.perform_share_on_linkedin(save=False)
         super().save(*args,**kwargs)
         
