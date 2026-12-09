@@ -29,10 +29,10 @@ class postadmin(admin.ModelAdmin):
      def get_readonly_fields(self, request, obj ,*args,**kwargs):
          print(obj)
          if obj and obj.shared_at_linkedin:
-              return['user','content','shared_at_linkedin','share_on_linkedin']
+              return['user','content','shared_at_linkedin','shared_on_linkedin']
          if request.user.is_superuser:
               return['shared_at_linkedin']
-         return['user','shared_at_linkedin','share_on_linkedin']
+         return['user','shared_at_linkedin','shared_on_linkedin']
          
      def save_model(self, request, obj, form, change):
           if not change:
