@@ -14,3 +14,13 @@ venv/
 .env
 .env.*
 !.env.example
+
+# Collected static files
+src/staticfiles/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+
+# Test/cache files
+.pytest_cache/
