@@ -7,13 +7,19 @@ from datetime import timedelta
 
 def workflow_share_on_linkedin_node(instance):
     try:
+        print("Checking LinkedIn permissions...")
         instance.varify_can_share_onlinkedin()
+
+        print("Calling LinkedIn API...")
+        instance = instance.perform_share_on_linkedin()
+
+        print("LinkedIn publishing completed!")
+
+        return True, "Shared on LinkedIn"
+
     except Exception as e:
-        print("error")
-        return False, "problem saving instance"
-    instance = instance.perform_share_on_linkedin()
-    # print(share_platform,instance.user,str(instance.content)[:13])
-    return True,"Shared on linkedin"
+        print("LINKEDIN ERROR:", repr(e))
+        raise
 
 
 @inngest_client.create_function(
@@ -30,11 +36,16 @@ def post_scheduler(ctx: inngest.Context) -> str:
     except post.DoesNotExist:
         return "instance missing"
     share_platform = instance.Schedule_platform()
+                
     if "linkedin" in share_platform:
         # ctx.step.sleep("linkedin-sleeper",30*1000)
-        if instance.share_at:
+        if instance.share_now:
+            publish_date = timezone.now()
+        else:
             publish_date = instance.share_at + timedelta(seconds=3)
-        ctx.step.sleep_until("linkedin-sleeper-schedule",publish_date)
+
+        ctx.step.sleep_until("linkedin-sleeper-schedule", publish_date)
+
         ctx.step.run("linkedin-share-workflow",lambda:workflow_share_on_linkedin_node(instance))
 
 

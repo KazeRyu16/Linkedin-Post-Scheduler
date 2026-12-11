@@ -43,8 +43,8 @@ class post(models.Model):
             do_schedule_post = True
         if self.share_now:
             self.share_at = timezone.now()
-        super().save(*args,**kwargs)
 
+        super().save(*args,**kwargs)
         if do_schedule_post :
             # time_delay = (timezone.now() + timedelta(seconds=10)).timestamp() * 1000
             # if self.share_now:
@@ -61,7 +61,7 @@ class post(models.Model):
                 )
             )
     
-    def perform_share_on_linkedin(self,save = False):
+    def perform_share_on_linkedin(self):
         if self.shared_at_linkedin:
             return self
         try:
@@ -71,14 +71,14 @@ class post(models.Model):
                 "content":"Could not share on linkedin"
             })
         self.shared_at_linkedin = timezone.now()
-        if save:
-            self.save()
+        type(self).objects.filter(pk=self.pk).update(
+        shared_at_linkedin=self.shared_at_linkedin)
         return self
 
     def varify_can_share_onlinkedin(self):  #check validations errors
         if len(self.content)<5:
             raise ValidationError({
-                "content":"content must be more then 5 letters"
+               "content must be more then 5 letters"
             })
         if self.shared_at_linkedin:
             raise ValidationError({
