@@ -251,6 +251,6 @@ Production deployment and live-server testing are still pending.
 
 ---
 
-**Author:** Your Name
+**Author:** KazeRyu16
 
 **Project:** SocialShare
